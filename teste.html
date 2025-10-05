@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de Materiais e Valores das Hells Angels</title>
+  <style>
+    :root {
+      --cor-fundo: #fff0f6;
+      --cor-texto: #4a0033;
+      --cor-principal: #e60073;
+      --cor-card: #ffffff;
+      --cor-borda: #ffb3d9;
+      --cor-btn-primario: #e60073;
+      --cor-btn-texto: #fff;
+      --cor-btn-secundario: #ffd6eb;
+      --cor-btn-secundario-texto: #4a0033;
+    }
+
+    /* NOVAS CORES PARA O MODO NOTURNO: ROSA E PRETO */
+    body.dark {
+      --cor-fundo: #1a000d; /* Quase preto, com um toque de rosa */
+      --cor-texto: #ffccf0; /* Rosa claro para o texto */
+      --cor-principal: #ff0080; /* Rosa vibrante para títulos e destaques */
+      --cor-card: #2c001a; /* Preto mais suave para o fundo dos cards */
+      --cor-borda: #e60073; /* Rosa médio para bordas */
+      --cor-btn-primario: #ff0080; /* Rosa vibrante para botões primários */
+      --cor-btn-texto: #fff;
+      --cor-btn-secundario: #4d002a; /* Rosa escuro para botões secundários */
+      --cor-btn-secundario-texto: #ffccf0; /* Rosa claro para o texto dos botões secundários */
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 20px;
+      background: var(--cor-fundo);
+      border-radius: 12px;
+      color: var(--cor-texto);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--cor-principal);
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--cor-principal);
+    }
+
+    .card {
+      background: var(--cor-card);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border: 1px solid var(--cor-borda);
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 6px;
+      font-weight: 600;
+      color: var(--cor-principal);
+    }
+
+    input[type=number], select {
+      width: 140px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--cor-borda);
+      background: #fff;
+      color: var(--cor-texto);
+      font-size: 14px;
+    }
+
+    /* Ajuste para inputs e selects no modo noturno */
+    body.dark input[type=number], body.dark select {
+      background: #33001f; /* Um rosa bem escuro para o fundo dos inputs */
+      color: var(--cor-texto);
+      border: 1px solid var(--cor-borda);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid var(--cor-borda);
+      text-align: left;
+    }
+
+    th {
+      background: var(--cor-btn-secundario);
+      color: var(--cor-btn-secundario-texto);
+      font-weight: 600;
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: opacity 0.2s ease;
+    }
+
+    button:hover { opacity: 0.85; }
+
+    .primary { background: var(--cor-btn-primario); color: var(--cor-btn-texto); }
+    .muted { background: var(--cor-btn-secundario); color: var(--cor-btn-secundario-texto); }
+
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--cor-btn-primario);
+      color: var(--cor-btn-texto);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="light">
+  <button class="theme-toggle" id="themeBtn">🌙 Modo Noturno</button>
+
+  <div class="card" id="mainCard">
+    <h1>Calculadora de Materiais e Valores das Hells Angels</h1>
+    <p class="small">Informe quantos produtos deseja fabricar e escolha o tipo de valor para ver o total de materiais e o valor estimado.</p>
+
+    <div class="grid">
+      <div>
+        <label for="qtyTickets">Quantidade de Tickets</label>
+        <input id="qtyTickets" type="number" min="0" value="0">
+      </div>
+      <div>
+        <label for="qtyTablets">Quantidade de Tablets</label>
+        <input id="qtyTablets" type="number" min="0" value="0">
+      </div>
+      <div>
+        <label for="qtyNitro">Quantidade de Nitro</label>
+        <input id="qtyNitro" type="number" min="0" value="0">
+      </div>
+      <div>
+        <label for="tipoValor">Tipo de Valor</label>
+        <select id="tipoValor">
+          <option value="limpo">Dinheiro Limpo</option>
+          <option value="sujo">Dinheiro Sujo</option>
+          <option value="limpo_alianca">Limpo (Aliança)</option>
+          <option value="sujo_alianca">Sujo (Aliança)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="calcBtn" class="primary">Calcular</button>
+      <button id="resetBtn" class="muted">Limpar</button>
+      <button id="csvBtn" class="muted">Exportar CSV</button>
+      <button id="toggleHistoryBtn" class="muted">Ver Histórico</button>
+    </div>
+
+    <div id="resultsContainer">
+      <div id="results" style="margin-top:16px;display:none">
+        <h3 style="color:var(--cor-principal); font-weight:600">Totais necessários</h3>
+        <table>
+          <thead><tr><th>Material</th><th>Quantidade total</th></tr></thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+
+        <h3 style="color:var(--cor-principal); font-weight:600">Valores Estimados</h3>
+        <table>
+          <thead><tr><th>Produto</th><th>Valor Total</th></tr></thead>
+          <tbody id="valuesBody"></tbody>
+          <tfoot>
+            <tr><th>Total Geral</th><th id="valorTotalGeral">R$ 0</th></tr>
+          </tfoot>
+        </table>
+        <p class="result-note">Os valores variam conforme o tipo selecionado (limpo, sujo, aliança).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="historyCard" style="display:none">
+    <h2>Histórico de Vendas</h2>
+    <div class="actions">
+      <button id="clearHistoryBtn" class="muted">Limpar Histórico</button>
+      <button id="toggleCalcBtn" class="muted">Voltar à Calculadora</button>
+    </div>
+    <table>
+      <thead><tr><th>Horário</th><th>Produtos</th><th>Valor Total</th></tr></thead>
+      <tbody id="salesHistory"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const perUnit = {
+      tickets: { moneyBruto: 525 },
+      tablets: { cobre: 20, plastico: 40, fita_adesiva: 2, lixo_eletronico: 2 },
+      nitro: { aluminio: 20, cobre: 20, vidro: 45, fita_adesiva: 1, porca: 1, parafuso: 1 }
+    };
+
+    const valores = {
+      tablets: { limpo: 17000, sujo: 20000, limpo_alianca: 15000, sujo_alianca: 18000 },
+      tickets: { limpo: 9800, sujo: 11700, limpo_alianca: 8000, sujo: 10000 },
+      nitro: { limpo: 42500, sujo: 50000, limpo_alianca: 38000, sujo_alianca: 45000 }
+    };
+
+    const els = {
+      qtyTickets: document.getElementById('qtyTickets'),
+      qtyTablets: document.getElementById('qtyTablets'),
+      qtyNitro: document.getElementById('qtyNitro'),
+      tipoValor: document.getElementById('tipoValor'),
+      calcBtn: document.getElementById('calcBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      csvBtn: document.getElementById('csvBtn'),
+      results: document.getElementById('results'),
+      resultsBody: document.getElementById('resultsBody'),
+      valuesBody: document.getElementById('valuesBody'),
+      valorTotalGeral: document.getElementById('valorTotalGeral'),
+      salesHistory: document.getElementById('salesHistory'),
+      clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+      themeBtn: document.getElementById('themeBtn'),
+      
+      mainCard: document.getElementById('mainCard'), 
+      historyCard: document.getElementById('historyCard'), 
+      toggleHistoryBtn: document.getElementById('toggleHistoryBtn'), 
+      toggleCalcBtn: document.getElementById('toggleCalcBtn') 
+    };
+    
+    function toggleView(showHistory) {
+        if (showHistory) {
+            els.mainCard.style.display = 'none';
+            els.historyCard.style.display = 'block';
+        } else {
+            els.mainCard.style.display = 'block';
+            els.historyCard.style.display = 'none';
+        }
+    }
+
+    function calculateTotals() {
+      const qTickets = Math.max(0, Math.floor(Number(els.qtyTickets.value) || 0));
+      const qTablets = Math.max(0, Math.floor(Number(els.qtyTablets.value) || 0));
+      const qNitro = Math.max(0, Math.floor(Number(els.qtyNitro.value) || 0));
+      const tipo = els.tipoValor.value;
+
+      const totals = {};
+      totals['Dinheiro Sujo (R$)'] = qTickets * perUnit.tickets.moneyBruto; 
+
+      for (const [mat, qtd] of Object.entries(perUnit.tablets)) {
+        totals[formatNome(mat)] = (totals[formatNome(mat)] || 0) + qtd * qTablets;
+      }
+      for (const [mat, qtd] of Object.entries(perUnit.nitro)) {
+        totals[formatNome(mat)] = (totals[formatNome(mat)] || 0) + qtd * qNitro;
+      }
+
+      const valoresTotais = {};
+      valoresTotais['Tickets'] = (valores.tickets?.[tipo] || 0) * qTickets;
+      valoresTotais['Tablets'] = (valores.tablets?.[tipo] || 0) * qTablets;
+      valoresTotais['Nitro'] = (valores.nitro?.[tipo] || 0) * qNitro;
+
+      const valorTotalGeral = Object.values(valoresTotais).reduce((a,b)=>a+b,0);
+
+      return { totals, valoresTotais, valorTotalGeral, qTickets, qTablets, qNitro };
+    }
+
+    function renderResults(data) {
+      const { totals, valoresTotais, valorTotalGeral, qTickets, qTablets, qNitro } = data;
+      els.resultsBody.innerHTML = '';
+      els.valuesBody.innerHTML = '';
+
+      const keys = Object.keys(totals);
+      keys.sort((a,b)=> (a.startsWith('D') ? -1 : a.localeCompare(b))); 
+
+      for (const k of keys) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${k}</td><td>${numberWithCommas(totals[k])}</td>`;
+        els.resultsBody.appendChild(tr);
+      }
+
+      for (const [produto, valor] of Object.entries(valoresTotais)) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${produto}</td><td>R$ ${numberWithCommas(valor)}</td>`;
+        els.valuesBody.appendChild(tr);
+      }
+
+      els.valorTotalGeral.textContent = `R$ ${numberWithCommas(valorTotalGeral)}`;
+      els.results.style.display = 'block';
+
+      const now = new Date().toLocaleTimeString('pt-BR');
+      const produtos = [];
+      if(qTickets>0) produtos.push(`${qTickets} Tickets`);
+      if(qTablets>0) produtos.push(`${qTablets} Tablets`);
+      if(qNitro>0) produtos.push(`${qNitro} Nitro`);
+      if(produtos.length>0){
+        const tr=document.createElement('tr');
+        tr.innerHTML = `<td>${now}</td><td>${produtos.join(', ')}</td><td>R$ ${numberWithCommas(valorTotalGeral)}</td>`;
+        els.salesHistory.prepend(tr); 
+      }
+    }
+
+    function formatNome(key){return key.replace(/_/g,' ').replace(/(^|\s)\S/g,s=>s.toUpperCase());}
+    function numberWithCommas(x){return (Number(x)||0).toLocaleString('pt-BR');}
+
+    els.calcBtn.addEventListener('click',()=>renderResults(calculateTotals()));
+    
+    els.resetBtn.addEventListener('click',()=>{
+      els.qtyTickets.value=els.qtyTablets.value=els.qtyNitro.value=0;
+      els.results.style.display='none';
+    });
+
+    els.csvBtn.addEventListener('click',()=>{
+      const out=calculateTotals();
+      const rows=[['Material/Produto','Quantidade ou Valor']];
+      for(const[k,v]of Object.entries(out.totals))rows.push([k,v]);
+      for(const[k,v]of Object.entries(out.valoresTotais))rows.push([k,`R$ ${v}`]);
+      rows.push(['Valor Total Geral',`R$ ${out.valorTotalGeral}`]);
+      const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download='materiais_valores.csv';a.click();URL.revokeObjectURL(url);
+    });
+
+    els.clearHistoryBtn.addEventListener('click',()=>{
+      els.salesHistory.innerHTML = '';
+    });
+
+    els.themeBtn.addEventListener('click',()=>{
+      document.body.classList.toggle('dark');
+      document.body.classList.toggle('light');
+      els.themeBtn.textContent=document.body.classList.contains('dark')?'☀️ Modo Claro':'🌙 Modo Noturno';
+    });
+    
+    els.toggleHistoryBtn.addEventListener('click', () => toggleView(true));
+    els.toggleCalcBtn.addEventListener('click', () => toggleView(false));
+  </script>
+</body>
+</html>
